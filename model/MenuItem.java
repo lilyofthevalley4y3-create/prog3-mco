@@ -1,4 +1,6 @@
-public abstract MenuItem {
+package model;
+
+public abstract class MenuItem {
     private String itemId;
     private String name;
     private String description;
@@ -21,7 +23,7 @@ public abstract MenuItem {
                 "\nDescription: " + getDescription() +
                 "\nCategory: " + getCategory() +
                 "\nPrice: " + getBasePrice() +
-                "\nAvailability: " + getAvailability(); + "\n"
+                "\nAvailability: " + getAvailability() + "\n";
     }
 
     public String getItemId() {
