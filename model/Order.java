@@ -67,13 +67,7 @@ public abstract class Order{
         return this.menuItems;
     }
 
-    public double computeTotal(){
-        double total =  0.0;
-        for(MenuItem item : menuItems){
-            total += item.getBasePrice();
-        }
-        return total + getOrderFee();
-    }
+    public abstract double computeTotal();
 
     public String getReceipt() {
         String itemsList = "";
@@ -87,13 +81,9 @@ public abstract class Order{
                 "\nTime: " + getTime() +
                 "\nStatus: " + getStatus() +
                 "\nItems: " + itemsList +
-                "\nOrder Fee: " + getOrderFee() +
                 "\nTotal: " + computeTotal() + "\n";
     }
 
-    public double getOrderFee(){
-        return 0.0;
-    }
 
 
 }
