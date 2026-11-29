@@ -37,8 +37,12 @@ public abstract class Order{
     public void setOrderType(String orderType){
         this.orderType = orderType;
     }
- 
 
+    public void addMenuItem(MenuItem item){
+        this.menuItems.add(item);
+
+    }
+    
     public int getOrderId(){
         return this.orderId;
     }
@@ -57,6 +61,10 @@ public abstract class Order{
 
     public String getStatus(){
         return this.status;
+    }
+
+    public ArrayList<MenuItem> getMenuItems(){
+        return this.menuItems;
     }
 
     public double computeTotal(){
