@@ -7,8 +7,10 @@ public abstract class MenuItem {
     private String category;
     private double basePrice;
     private boolean availability;
+    private Ingredient ingredient;
 
-    public MenuItem(String itemId, String name, String description, String category, double basePrice, boolean availability) {
+    public MenuItem(String itemId, String name, String description, String category,
+                    double basePrice, boolean availability, Ingredient ingredient) {
         setItemId(itemId);
         setName(name);
         setDescription(description);
