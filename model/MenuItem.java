@@ -1,0 +1,64 @@
+public abstract MenuItem {
+    private String itemId;
+    private String name;
+    private String description;
+    private String category;
+    private double basePrice;
+    private boolean availability;
+
+    public MenuItem(String itemId, String name, String description, String category, double basePrice, boolean availability) {
+        setItemId(itemId);
+        setName(name);
+        setDescription(description);
+        setCategory(category);
+        setBasePrice(basePrice);
+        setAvailability(availability);
+    }
+
+    public String itemDetails() {
+        return "Item ID: " + getItemId() +
+                "\nName: " + getName() +
+                "\nDescription: " + getDescription() +
+                "\nCategory: " + getCategory() +
+                "\nPrice: " + getBasePrice() +
+                "\nAvailability: " + getAvailability(); + "\n"
+    }
+
+    public String getItemId() {
+        return itemId;
+    }
+    public String getName() {
+        return name;
+    }
+    public String getDescription() {
+        return description;
+    }
+    public String getCategory() {
+        return category;
+    }
+    public double getBasePrice() {
+        return basePrice;
+    }
+    public boolean getAvailability() {
+        return availability;
+    }
+
+    public void setItemId(String itemId) {
+        this.itemId = itemId;
+    }
+    public void setName(String name) {
+        this.name = name;
+    }
+    public void setDescription(String description) {
+        this.description = description;
+    }
+    public void setCategory(String category) {
+        this.category = category;
+    }
+    public void setBasePrice(double basePrice) {
+        if (basePrice < 0) {
+            throw new IllegalArgumentException("Price cannot be negative");
+        } else this.basePrice = basePrice;
+    }
+    public abstract void setAvailability(boolean availability);
+}
