@@ -1,6 +1,6 @@
 package model;
 
-public abstract class MenuItem {
+public class MenuItem {
     private String itemId;
     private String name;
     private String description;
@@ -64,5 +64,8 @@ public abstract class MenuItem {
             throw new IllegalArgumentException("Price cannot be negative");
         } else this.basePrice = basePrice;
     }
-    public abstract void setAvailability(boolean availability);
+
+    public void setAvailability(boolean availability){
+        this.availability = availability;
+    }
 }
