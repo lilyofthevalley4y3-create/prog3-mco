@@ -1,5 +1,7 @@
 package model;
 
+import java.util.ArrayList;
+
 public class MenuItem {
     private String itemId;
     private String name;
@@ -7,7 +9,7 @@ public class MenuItem {
     private String category;
     private double basePrice;
     private boolean availability;
-    private Ingredient ingredient;
+    private ArrayList<Ingredient> ingredients;
 
     public MenuItem(String itemId, String name, String description, String category,
                     double basePrice, boolean availability, Ingredient ingredient) {
@@ -47,6 +49,10 @@ public class MenuItem {
         return availability;
     }
 
+    public ArrayList<Ingredient> getIngredients(){
+        return this.ingredients;
+    }
+
     public void setItemId(String itemId) {
         this.itemId = itemId;
     }
@@ -67,5 +73,9 @@ public class MenuItem {
 
     public void setAvailability(boolean availability){
         this.availability = availability;
+    }
+
+    public void addIngredient(Ingredient ingredient){
+        this.ingredients.add(ingredient);
     }
 }
