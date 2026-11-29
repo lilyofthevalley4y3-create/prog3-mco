@@ -15,7 +15,7 @@ public class Customer{
         this.customerId = customerId;
     }
 
-    public void setCustomerName(String customerName1){
+    public void setCustomerName(String customerName){
         this.customerName = customerName;
     }
 
@@ -31,16 +31,21 @@ public class Customer{
 
     }
 
-    public Order placeOrder(int orderId, int orderNum, String time, String status, String orderType, ArrayList<MenuItem> menuItems){
-        Order order = new Order(orderId, orderNum, time, status, orderType){};
+    public Order placeOrder(int orderId, int orderNum, String orderTime, String status, String orderType, String time, double deliveryFee, ArrayList<MenuItem> menuItems) {
+        Order order;
+
+        if (orderType.equalsIgnoreCase("Pickup")) {
+            order = new PickupOrder(orderId, orderNum, orderTime, status, orderType, time);
+        } else {
+            order = new DeliveryOrder(orderId, orderNum, orderTime, status, orderType, time, deliveryFee);
+        }
 
         if (menuItems != null) {
-            for (MenuItem item: menuItems) {
+            for (MenuItem item : menuItems) {
                 order.addMenuItem(item);
             }
         }
 
         return order;
-
     }
 }
