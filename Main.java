@@ -2,7 +2,7 @@ import model.Order;
 
 public class Main {
     public static void main(String[] args) {
-        Order myOrder = new Order(100, 1, "5:15 PM", "Preparing", "Dine-In") {};
+        Order myOrder = new Order(100, 1, "5:15 PM", "Preparing", "Pickup") {};
 
         myOrder.setStatus("Ready");
 
