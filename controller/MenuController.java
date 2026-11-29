@@ -17,12 +17,17 @@ public class MenuController {
     }
 
     public void addItem(MenuItem item) {
-        if (item != null) {
+        if (item != null && !items.contains(item)) {
             this.items.add(item);
         }
     }
-    public ArrayList<MenuItem> updateItem(MenuItem item) {
-
+    public void updateItem(MenuItem updatedItem) {
+        for(int i = 0; i < items.size(); i++) {
+            if(items.get(i).getItemId() == updatedItem.getItemId()) {
+                items.set(i, updatedItem);
+                System.out.println("Item updated.");
+            } else System.out.println("Item not updated.");
+        }
     }
     public void deleteItem(MenuItem item) {
         if (item != null) {
