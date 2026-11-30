@@ -8,6 +8,7 @@ public abstract class Order{
     private String status;
     private String orderType;
     private ArrayList<MenuItem> menuItems;
+    private Eatery eatery;
 
     public Order(int orderId, int orderNum, String time, String status, String orderType){
         setOrderId(orderId);
@@ -38,6 +39,14 @@ public abstract class Order{
         this.orderType = orderType;
     }
 
+    public void setEatery(Eatery eatery){
+        this.eatery = eatery;
+    }
+
+    public Eatery getEatery(){
+        return this.eatery;
+    }
+    
     public void addMenuItem(MenuItem item){
         this.menuItems.add(item);
 
