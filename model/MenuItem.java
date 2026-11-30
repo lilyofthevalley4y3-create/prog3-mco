@@ -6,19 +6,20 @@ public class MenuItem {
     private String itemId;
     private String name;
     private String description;
-    private String category;
+    private Category category;
     private double basePrice;
     private boolean availability;
     private ArrayList<Ingredient> ingredients;
 
-    public MenuItem(String itemId, String name, String description, String category,
-                    double basePrice, boolean availability, Ingredient ingredient) {
+    public MenuItem(String itemId, String name, String description, Category category,
+                    double basePrice, boolean availability, Ingredient ingredients) {
         setItemId(itemId);
         setName(name);
         setDescription(description);
         setCategory(category);
         setBasePrice(basePrice);
         setAvailability(availability);
+        addIngredient(ingredients);
     }
 
     public String itemDetails() {
@@ -27,7 +28,8 @@ public class MenuItem {
                 "\nDescription: " + getDescription() +
                 "\nCategory: " + getCategory() +
                 "\nPrice: " + getBasePrice() +
-                "\nAvailability: " + getAvailability() + "\n";
+                "\nAvailability: " + getAvailability() +
+                "\nIngredients: " + getIngredients();
     }
 
     public String getItemId() {
@@ -39,7 +41,7 @@ public class MenuItem {
     public String getDescription() {
         return description;
     }
-    public String getCategory() {
+    public Category getCategory() {
         return category;
     }
     public double getBasePrice() {
@@ -50,7 +52,7 @@ public class MenuItem {
     }
 
     public ArrayList<Ingredient> getIngredients(){
-        return this.ingredients;
+        return ingredients;
     }
 
     public void setItemId(String itemId) {
@@ -62,7 +64,7 @@ public class MenuItem {
     public void setDescription(String description) {
         this.description = description;
     }
-    public void setCategory(String category) {
+    public void setCategory(Category category) {
         this.category = category;
     }
     public void setBasePrice(double basePrice) {
@@ -76,6 +78,9 @@ public class MenuItem {
     }
 
     public void addIngredient(Ingredient ingredient){
+        if(ingredient == null){
+            throw new IllegalArgumentException("Ingredient cannot be null");
+        }
         this.ingredients.add(ingredient);
     }
 }
