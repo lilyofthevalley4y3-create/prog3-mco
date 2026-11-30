@@ -16,6 +16,7 @@ public class Eatery {
         setContactNum(contactNum);
         setLocation(location);
         setStatus(status);
+        this.menuItems = new ArrayList<>();
     }
 
     public void setEateryId(String eateryId){
