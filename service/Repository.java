@@ -8,6 +8,7 @@ import model.Eatery;
 import model.MenuItem;
 import model.Ingredient;
 import model.Order;
+import model.OrderStage;
 
 public class Repository{
     private ArrayList<Account> accounts;
@@ -43,13 +44,13 @@ public class Repository{
         eateries.add(eatery);
     }
 
-    public void removeEatery(String eateryId){
+    public void removeEatery(String eateryId) {
         for (int i = 0; i < eateries.size(); i++) {
             if (eateries.get(i).getEateryId().equals(eateryId)) {
                 eateries.remove(i);
+                return;
             }
         }
-        return;
     }
 
     public Eatery findEateryById(String eateryId){
@@ -108,9 +109,27 @@ public class Repository{
         orders.add(order);
     }
 
-    //implement method for getting orders by eatery
+    public ArrayList<Order> getOrdersByEateryId(String eateryId) {
+    ArrayList<Order> orderList = new ArrayList<>();
+    for (int i = 0; i < orders.size(); i++) {
+        Order order = orders.get(i);
+        if (order.getEatery() != null && order.getEatery().getEateryId().equals(eateryId)) {
+            orderList.add(order);
+        }
+    }
+    return orderList;
+    }
 
-    //implement method for getting orders by stage
+    public ArrayList<Order> getOrdersByStatus(String status) {
+    ArrayList<Order> orderList = new ArrayList<>();
+    for (int i = 0; i < orders.size(); i++) {
+        Order order = orders.get(i);
+        if (order.getStatus() != null && order.getStatus().equalsIgnoreCase(status)) {
+            orderList.add(order);
+        }
+    }
+    return orderList;
+    }
 
     public ArrayList<Order> getAllOrders(){
         return orders;
