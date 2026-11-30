@@ -2,33 +2,40 @@ package controller;
 import java.util.ArrayList;
 import model.Eatery;
 import model.Order;
+import model.OrderStage;
+import service.Repository;
 
 public class OrderController {
-    private ArrayList<Order> orders;
+    private Repository repository;
     private Eatery eatery;
 
-    public OrderController(ArrayList<Order> orders, Eatery eatery) {
-        setOrders(orders);
+    public OrderController(Repository repository, Eatery eatery) {
+        this.repository = repository;
         setEatery(eatery);
     }
 
     public boolean placeOrder(Order order) {
-        if(!orders.contains(order)) {
-            orders.add(order);
+        if (order != null && !repository.getAllOrders().contains(order)) {
+            repository.addOrder(order);
             return true;
-        } else return false;
+        }
+        return false;
     }
-    public void updateStatus(Order order, String status) {
-        for(int i = 0; i < orders.size(); i++) {
-            if(orders.get(i).equals(order)) {
-                order.setStatus(status);
+
+    public void updateStage(Order order, OrderStage newStage) {
+        ArrayList<Order> orders = repository.getAllOrders();
+        for (int i = 0; i < orders.size(); i++) {
+            if (orders.get(i).equals(order)) {
+                orders.get(i).setCurrentStage(newStage);
+                return;
             }
         }
     }
 
-    public void setOrders(ArrayList<Order> orders) {
-        this.orders = orders;
+    public ArrayList<Order> setOrderList() {
+        return repository.getOrdersByEateryId(eatery.getEateryId());
     }
+
     public void setEatery(Eatery eatery) {
         this.eatery = eatery;
     }
