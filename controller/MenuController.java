@@ -5,7 +5,6 @@ import model.Ingredient;
 import model.MenuItem;
 import model.Eatery;
 
-
 public class MenuController {
     private ArrayList<MenuItem> items;
     private Eatery eatery;
@@ -17,34 +16,41 @@ public class MenuController {
     }
 
     public void addItem(MenuItem item) {
-        if (item != null && !items.contains(item)) {
+        if (!items.contains(item)) {
             this.items.add(item);
         }
     }
-    public void updateItem(MenuItem updatedItem) {
+    public boolean updateItem(MenuItem updatedItem) {
         for(int i = 0; i < items.size(); i++) {
-            if(items.get(i).getItemId() == updatedItem.getItemId()) {
+            if(items.get(i).getItemId().equals(updatedItem.getItemId())) {
                 items.set(i, updatedItem);
-                System.out.println("Item updated.");
-            } else System.out.println("Item not updated.");
+                return true;
+            }
         }
+        return false;
     }
-    public void deleteItem(MenuItem item) {
-        if (item != null) {
-            this.items.remove(item);
+    public boolean deleteItem(String itemId, MenuItem item) {
+        for(int i = 0; i < items.size(); i++) {
+            if (item.getItemId().equals(itemId)) {
+                this.items.remove(item);
+                return true;
+            }
         }
-    }
-    public ArrayList<MenuItem> getMenu(Eatery eatery) {
-        return items;
+        return false;
     }
 
-    public ArrayList<MenuItem> getByCategory(Eatery eatery) {
-        return items;
-    }
     public void updateItemAvailability(String itemId, MenuItem item, Ingredient ingredient) {
         if(itemId == null || itemId.isEmpty() || !itemId.equals(item.getItemId())){
             item.setAvailability(false);
         } else setAvailability(item, ingredient);
+    }
+
+    public ArrayList<MenuItem> getMenu(Eatery eatery) {
+        return eatery.getMenuItems();
+    }
+
+    public ArrayList<MenuItem> getByCategory(Eatery eatery) {
+        return eatery.getMenuItemsByCategory();
     }
 
     public Eatery getEatery() {
