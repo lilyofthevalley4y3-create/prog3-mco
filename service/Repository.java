@@ -120,11 +120,11 @@ public class Repository{
     return orderList;
     }
 
-    public ArrayList<Order> getOrdersByStatus(String status) {
+    public ArrayList<Order> getOrdersByStage(String status) {
     ArrayList<Order> orderList = new ArrayList<>();
     for (int i = 0; i < orders.size(); i++) {
         Order order = orders.get(i);
-        if (order.getStatus() != null && order.getStatus().equalsIgnoreCase(status)) {
+        if (order.getCurrentStage()!= null && order.getCurrentStage().getOrderStageName().equalsIgnoreCase(status)) {
             orderList.add(order);
         }
     }
