@@ -5,17 +5,18 @@ public abstract class Order{
     private int orderId;
     private int orderNum;
     private String time;
-    private String status;
     private String orderType;
     private ArrayList<MenuItem> menuItems;
     private Eatery eatery;
+    private OrderStage currentStage;
 
-    public Order(int orderId, int orderNum, String time, String status, String orderType){
+    public Order(int orderId, int orderNum, String time, String orderType, Eatery eatery, OrderStage currentStage){
         setOrderId(orderId);
         setOrderNum(orderNum);
         setTime(time);
-        setStatus(status);
         setOrderType(orderType);
+        setEatery(eatery);
+        setCurrentStage(currentStage);
         this.menuItems = new ArrayList<>();
     }
 
@@ -31,10 +32,6 @@ public abstract class Order{
         this.time = time;
     }
 
-    public void setStatus(String status){
-        this.status = status;
-    }
-
     public void setOrderType(String orderType){
         this.orderType = orderType;
     }
@@ -46,7 +43,15 @@ public abstract class Order{
     public Eatery getEatery(){
         return this.eatery;
     }
-    
+
+    public void setCurrentStage(OrderStage currentStage){
+        this.currentStage = currentStage;
+    }
+
+    public OrderStage getCurrentStage(){
+        return this.currentStage;
+    }
+
     public void addMenuItem(MenuItem item){
         this.menuItems.add(item);
 
@@ -68,10 +73,6 @@ public abstract class Order{
         return this.time;
     }
 
-    public String getStatus(){
-        return this.status;
-    }
-
     public ArrayList<MenuItem> getMenuItems(){
         return this.menuItems;
     }
@@ -88,7 +89,7 @@ public abstract class Order{
                 "\nOrder Number: " + getOrderNum() +
                 "\nOrder Type: " + getOrderType() +
                 "\nTime: " + getTime() +
-                "\nStatus: " + getStatus() +
+                "\nStatus: " + getCurrentStage().getOrderStageName() +
                 "\nItems: " + itemsList +
                 "\nTotal: " + computeTotal() + "\n";
     }
