@@ -1,26 +1,30 @@
 package controller;
 import java.util.ArrayList;
 
+import model.Category;
+import model.Eatery;
 import model.Ingredient;
 import model.MenuItem;
-import model.Eatery;
+import service.Repository;
 
 public class MenuController {
-    private ArrayList<MenuItem> items;
+    private Repository repository;
     private Eatery eatery;
 
-    public MenuController(ArrayList<MenuItem> item, Eatery eatery) {
-        setMenuItem(item);
+    public MenuController(Repository repository, Eatery eatery) {
+        this.repository = repository;
         setEatery(eatery);
     }
 
     public boolean addItem(MenuItem item) {
-        if (!items.contains(item)) {
-            this.items.add(item);
+        if (!repository.getAllMenuItems().contains(item)) {
+            repository.addMenuItem(item);
             return true;
         } else return false;
     }
+
     public boolean updateItem(MenuItem updatedItem) {
+        ArrayList<MenuItem> items = repository.getAllMenuItems();
         for(int i = 0; i < items.size(); i++) {
             if(items.get(i).getItemId().equals(updatedItem.getItemId())) {
                 items.set(i, updatedItem);
@@ -29,10 +33,12 @@ public class MenuController {
         }
         return false;
     }
+
     public boolean deleteItem(String itemId, MenuItem item) {
+        ArrayList<MenuItem> items = repository.getAllMenuItems();
         for(int i = 0; i < items.size(); i++) {
-            if (item.getItemId().equals(itemId)) {
-                this.items.remove(item);
+            if (items.get(i).getItemId().equals(itemId)) {
+                items.remove(item);
                 return true;
             }
         }
@@ -49,19 +55,19 @@ public class MenuController {
         return eatery.getMenuItems();
     }
 
-    public ArrayList<MenuItem> getByCategory(Eatery eatery) {
-        return eatery.getMenuItemsByCategory();
+    public ArrayList<MenuItem> getByCategory(Category category) {
+        return repository.getMenuItemsByCategory(category);
     }
 
     public ArrayList<MenuItem> getItems() {
-        return items;
+        return repository.getAllMenuItems();
     }
     public Eatery getEatery() {
         return eatery;
     }
 
-    public void setMenuItem(ArrayList<MenuItem> item) {
-        this.items = item;
+    public void setRepository(Repository repository) {
+        this.repository = repository;
     }
     public void setEatery(Eatery eatery) {
         this.eatery = eatery;
