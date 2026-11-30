@@ -9,16 +9,16 @@ public class MenuController {
     private ArrayList<MenuItem> items;
     private Eatery eatery;
 
-    public MenuController(MenuItem item, Eatery eatery) {
-        this.items = new ArrayList<>();
-        addItem(item);
+    public MenuController(ArrayList<MenuItem> item, Eatery eatery) {
+        setMenuItem(item);
         setEatery(eatery);
     }
 
-    public void addItem(MenuItem item) {
+    public boolean addItem(MenuItem item) {
         if (!items.contains(item)) {
             this.items.add(item);
-        }
+            return true;
+        } else return false;
     }
     public boolean updateItem(MenuItem updatedItem) {
         for(int i = 0; i < items.size(); i++) {
@@ -53,8 +53,15 @@ public class MenuController {
         return eatery.getMenuItemsByCategory();
     }
 
+    public ArrayList<MenuItem> getItems() {
+        return items;
+    }
     public Eatery getEatery() {
         return eatery;
+    }
+
+    public void setMenuItem(ArrayList<MenuItem> item) {
+        this.items = item;
     }
     public void setEatery(Eatery eatery) {
         this.eatery = eatery;

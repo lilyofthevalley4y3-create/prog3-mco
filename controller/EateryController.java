@@ -9,16 +9,16 @@ public class EateryController {
     private ArrayList<Eatery> eatery;
     private Account account;
 
-    public EateryController(Eatery eatery, Account account) {
-        this.eatery = new ArrayList<>();
-        registerEatery(eatery);
+    public EateryController(ArrayList<Eatery> eatery, Account account) {
+        setEatery(eatery);
         setAccount(account);
     }
 
-    public void registerEatery(Eatery newEatery) {
+    public boolean registerEatery(Eatery newEatery) {
         if (!eatery.contains(newEatery)) {
             this.eatery.add(newEatery);
-        }
+            return true;
+        } else return false;
     }
     public boolean updateEatery(Eatery updatedEatery) {
         for(int i = 0; i < eatery.size(); i++) {
@@ -52,6 +52,9 @@ public class EateryController {
 
     public Account getAccount() {
         return account;
+    }
+    public void setEatery(ArrayList<Eatery> eatery) {
+        this.eatery = eatery;
     }
     public void setAccount(Account account) {
         this.account = account;
