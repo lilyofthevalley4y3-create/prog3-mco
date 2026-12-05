@@ -3,6 +3,7 @@ package ui;
 import javax.swing.*;
 
 import controller.EateryController;
+import java.awt.BorderLayout;
 
 import java.awt.event.*;
 
@@ -27,9 +28,9 @@ public class LogInPanel extends JPanel implements ActionListener {
 
         enterButton.addActionListener(this);
 
-        add(emailLabel);
+        add(emailLabel, BorderLayout.WEST);
         add(emailField);
-        add(passwordLabel);
+        add(passwordLabel, BorderLayout.WEST);
         add(passwordField);
         add(enterButton);
     }

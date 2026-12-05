@@ -1,17 +1,17 @@
 package model;
 
 public class Ingredient{
-    private int ingredientId;
+    private String ingredientId;
     private String ingredientName;
     private boolean ingredientAvailability;
 
-    public Ingredient(int ingredientId, String ingredientName, boolean ingredientAvailability){
+    public Ingredient(String ingredientId, String ingredientName, boolean ingredientAvailability){
         setIngredientId(ingredientId);
         setIngredientName(ingredientName);
         setIngredientAvailability(ingredientAvailability);
     }
 
-    public void setIngredientId(int ingredientId){
+    public void setIngredientId(String ingredientId){
         this.ingredientId = ingredientId;
     }
 
@@ -23,7 +23,7 @@ public class Ingredient{
         this.ingredientAvailability = ingredientAvailability;
     }
 
-    public int getIngredientId(){
+    public String getIngredientId(){
         return this.ingredientId;
     }
 

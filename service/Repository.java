@@ -31,7 +31,7 @@ public class Repository{
     }
 
     private void seedData(){
-        Account testAccount = new Account("ACC-01", "Potima", "Orolfo", "admin@eatery.com", "hello123", Role.OWNER);
+        Account testAccount = new Account("ACC-01", "Potima", "Orolfo", "potima@gmail.com", "hello123", Role.OWNER);
         addAccount(testAccount);
 
         Eatery testEatery = new Eatery("E01", "Ocean City", "09171234567", "University Hall", true);

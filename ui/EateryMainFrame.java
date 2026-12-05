@@ -30,14 +30,16 @@ public class EateryMainFrame extends JFrame {
         setTitle("Software for Stationary Eatery Kiosk");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setResizable(false);
-        setSize(420, 500);
+        setSize(600, 750);
         setLocationRelativeTo(null);
 
         LogInPanel logInPanel = new LogInPanel(this, eateryController);
-        EateryDashboard dashboard = new EateryDashboard(this);
+        EateryDashboard dashboard = new EateryDashboard(this, eateryController, orderController);
+        ManageMenuPanel manageMenu = new ManageMenuPanel(this, eateryController, menuController);
 
         container.add(logInPanel, "LOGIN");
         container.add(dashboard, "DASHBOARD");
+        container.add(manageMenu, "MANAGE MENU");
     }
 
     public void showScreen(String screenName) {
