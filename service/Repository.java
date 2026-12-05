@@ -73,6 +73,113 @@ public class Repository{
         return null;
     }
 
+    public boolean updateEatery(Eatery updatedEatery){
+        for(int i = 0; i < eateries.size(); i++){
+            if(eateries.get(i).getEateryId().equalsIgnoreCase(updatedEatery.getEateryId())){
+                eateries.set(i, updatedEatery);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public ArrayList<Eatery> searchEateries(String eatery){
+        ArrayList<Eatery> results = new ArrayList<>();
+        for (Eatery e : eateries){
+            if(e.getEateryId().toLowerCase().contains(eatery.toLowerCase()) ||
+            e.getEateryName().toLowerCase().contains(eatery.toLowerCase())){
+                results.add(e);
+            }   
+        }
+        return results;
+    }
+
+    public void addCustomer(Customer customer) {
+        customers.add(customer);
+    }
+
+    public Customer findCustomerById(int customerId){
+        for (Customer c : customers){
+            if(c.getCustomerId() == customerId){
+                return c;
+            }
+        }
+        return null;
+    }
+
+    public boolean updateCustomer(Customer updatedCustomer){
+        for(int i = 0; i < customers.size(); i++){
+            if(customers.get(i).getCustomerId() == updatedCustomer.getCustomerId()){
+                customers.set(i, updatedCustomer);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean removeCustomer(int customerId) {
+        for (int i = 0; i < customers.size(); i++) {
+            if (customers.get(i).getCustomerId() == customerId) {
+                customers.remove(i);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public ArrayList<Customer> searchCustomers(String keyword) {
+        ArrayList<Customer> results = new ArrayList<>();
+        for (Customer c : customers) {
+            if (String.valueOf(c.getCustomerId()).contains(keyword) ||
+                c.getCustomerName().toLowerCase().contains(keyword.toLowerCase())) {
+                results.add(c);
+            }
+        }
+        return results;
+    }
+
+    public Account findAccountById(String accountId) {
+        for (Account acc : accounts) {
+            if (acc.getAccountId().equalsIgnoreCase(accountId)) {
+                return acc;
+            }
+        }
+        return null;
+    }
+
+    public boolean updateAccount(Account updatedAccount) {
+        for (int i = 0; i < accounts.size(); i++) {
+            if (accounts.get(i).getAccountId().equalsIgnoreCase(updatedAccount.getAccountId())) {
+                accounts.set(i, updatedAccount);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean removeAccount(String accountId) {
+        for(int i = 0; i < accounts.size(); i++){
+            if(accounts.get(i).getAccountId().equalsIgnoreCase(accountId)){
+                accounts.remove(i);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public ArrayList<Account> searchAccounts(String keyword) {
+        ArrayList<Account> results = new ArrayList<>();
+        for (Account acc : accounts) {
+            if (acc.getAccountId().toLowerCase().contains(keyword.toLowerCase()) ||
+                acc.getFirstName().toLowerCase().contains(keyword.toLowerCase()) ||
+                acc.getLastName().toLowerCase().contains(keyword.toLowerCase()) ||
+                acc.getEmail().toLowerCase().contains(keyword.toLowerCase())) {
+                results.add(acc);
+            }
+        }
+        return results;
+    }
+
     public ArrayList<Account> getAllAccounts(){
         return accounts;
     }
