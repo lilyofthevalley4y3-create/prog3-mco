@@ -21,11 +21,12 @@ public class MenuController {
         setEatery(eatery);
     }
 
-    public boolean addItem(MenuItem item) {
-        if (!repository.getAllMenuItems().contains(item)) {
-            repository.addMenuItem(item);
-            return true;
-        } else return false;
+    public boolean addItem(MenuItem item){
+        if(repository.findMenuItemById(item.getItemId()) != null){
+            return false;
+        }
+        repository.addMenuItem(item);
+        return true;
     }
 
     public boolean updateItem(MenuItem updatedItem) {
@@ -39,15 +40,66 @@ public class MenuController {
         return false;
     }
 
-    public boolean deleteItem(String itemId, MenuItem item) {
+    public boolean deleteItem(String itemId) {
         ArrayList<MenuItem> items = repository.getAllMenuItems();
         for(int i = 0; i < items.size(); i++) {
-            if (items.get(i).getItemId().equals(itemId)) {
-                items.remove(item);
+            if (items.get(i).getItemId().equalsIgnoreCase(itemId)) {
+                items.remove(i);
                 return true;
             }
         }
         return false;
+    }
+
+    public ArrayList<MenuItem> searchItems(String target) {
+        if (target == null || target.trim().isEmpty()) {
+            return repository.getAllMenuItems();
+        }
+        ArrayList<MenuItem> results = new ArrayList<>();
+        for (MenuItem item : repository.getAllMenuItems()) {
+            if (item.getItemId().toLowerCase().contains(target.toLowerCase()) ||
+                item.getName().toLowerCase().contains(target.toLowerCase())) {
+                results.add(item);
+            }
+        }
+        return results;
+    }
+
+        public boolean addIngredient(Ingredient ingredient) {
+        ArrayList<Ingredient> ingredientList = repository.getAllIngredients();
+        for (Ingredient i : ingredientList) {
+            if (i.getIngredientId().equalsIgnoreCase(ingredient.getIngredientId())) {
+                return false;
+            }
+        }
+        ingredientList.add(ingredient);
+        return true;
+    }
+
+    public boolean updateIngredient(Ingredient updated) {
+        ArrayList<Ingredient> ingredientList = repository.getAllIngredients();
+        for (int i = 0; i < ingredientList.size(); i++) {
+            if (ingredientList.get(i).getIngredientId().equalsIgnoreCase(updated.getIngredientId())) {
+                ingredientList.set(i, updated);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean deleteIngredient(String ingredientId) {
+        ArrayList<Ingredient> ingredientList = repository.getAllIngredients();
+        for (int i = 0; i < ingredientList.size(); i++) {
+            if (ingredientList.get(i).getIngredientId().equalsIgnoreCase(ingredientId)) {
+                ingredientList.remove(i);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public ArrayList<Ingredient> getAllIngredients() {
+        return repository.getAllIngredients();
     }
 
     public void updateItemAvailability(String itemId, MenuItem item, Ingredient ingredient) {
