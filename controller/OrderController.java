@@ -9,6 +9,10 @@ public class OrderController {
     private Repository repository;
     private Eatery eatery;
 
+    public OrderController(Repository repository) {
+        this.repository = repository;
+    }
+
     public OrderController(Repository repository, Eatery eatery) {
         this.repository = repository;
         setEatery(eatery);

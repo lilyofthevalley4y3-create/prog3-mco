@@ -11,6 +11,10 @@ public class MenuController {
     private Repository repository;
     private Eatery eatery;
 
+    public MenuController(Repository repository) {
+        this.repository = repository;
+    }
+
     public MenuController(Repository repository, Eatery eatery) {
         this.repository = repository;
         setEatery(eatery);

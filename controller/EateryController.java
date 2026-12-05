@@ -2,12 +2,19 @@ package controller;
 
 import model.Account;
 import model.Eatery;
+import service.Repository;
 
 import java.util.ArrayList;
 
 public class EateryController {
+    private Repository repository;
     private ArrayList<Eatery> eatery;
     private Account account;
+
+    public EateryController(Repository repository) {
+        this.repository = repository;
+        this.eatery = repository.getAllEateries();
+    }
 
     public EateryController(ArrayList<Eatery> eatery, Account account) {
         setEatery(eatery);
