@@ -32,7 +32,10 @@ public class OrderController {
         }
     }
 
-    public ArrayList<Order> setOrderList() {
+    public ArrayList<Order> getOrderList() {
+        if (repository.getAllOrders() == null) {
+            return new ArrayList<>();
+        }
         return repository.getOrdersByEateryId(eatery.getEateryId());
     }
 

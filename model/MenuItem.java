@@ -13,13 +13,13 @@ public class MenuItem {
 
     public MenuItem(String itemId, String name, String description, Category category,
                     double basePrice, boolean availability, Ingredient ingredients) {
+        this.ingredients = new ArrayList<>();
         setItemId(itemId);
         setName(name);
         setDescription(description);
         setCategory(category);
         setBasePrice(basePrice);
         setAvailability(availability);
-        addIngredient(ingredients);
     }
 
     public String itemDetails() {
@@ -50,7 +50,6 @@ public class MenuItem {
     public boolean getAvailability() {
         return availability;
     }
-
     public ArrayList<Ingredient> getIngredients(){
         return ingredients;
     }
@@ -72,7 +71,6 @@ public class MenuItem {
             throw new IllegalArgumentException("Price cannot be negative");
         } else this.basePrice = basePrice;
     }
-
     public void setAvailability(boolean availability){
         this.availability = availability;
     }

@@ -15,7 +15,7 @@ public class EateryController {
     }
 
     public boolean registerEatery(Eatery newEatery) {
-        if (!eatery.contains(newEatery)) {
+        if(!eatery.contains(newEatery)) {
             this.eatery.add(newEatery);
             return true;
         } else return false;
@@ -45,10 +45,10 @@ public class EateryController {
     public boolean logIn(String email, String password) {
         return account.getEmail().equals(email) && account.getPassword().equals(password);
     }
+    @Deprecated
     public boolean canManage(Account account, Eatery eatery) {
         return true;
     }
-
 
     public Account getAccount() {
         return account;
