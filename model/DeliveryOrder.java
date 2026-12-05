@@ -4,7 +4,7 @@ public class DeliveryOrder extends Order {
     private String deliveryTime;
     private double deliveryFee;
 
-    public DeliveryOrder(int orderId, int orderNum, String time, String orderType, Eatery eatery, OrderStage currentStage, String deliveryTime, double deliveryFee){
+    public DeliveryOrder(String orderId, int orderNum, String time, String orderType, Eatery eatery, OrderStage currentStage, String deliveryTime, double deliveryFee){
         super(orderId, orderNum, time, orderType, eatery, currentStage);
         setDeliveryTime(deliveryTime);
         setDeliveryFee(deliveryFee);

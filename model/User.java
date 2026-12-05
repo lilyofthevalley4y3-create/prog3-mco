@@ -1,15 +1,15 @@
 package model;
 
 public abstract class User {
-    private int userId;
+    private String userId;
     private String displayName;
 
-    public User(int userId, String displayName){
+    public User(String userId, String displayName){
         setUserId(userId);
         setDisplayName(displayName);
     }
 
-    public void setUserId(int userId){
+    public void setUserId(String userId){
         this.userId = userId;
     }
 
@@ -17,7 +17,7 @@ public abstract class User {
         this.displayName = displayName;
     }
 
-    public int getUserId(){
+    public String getUserId(){
         return this.userId;
     }
 

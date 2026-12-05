@@ -3,7 +3,7 @@ package model;
 public class PickupOrder extends Order {
     private String pickupTime;
 
-    public PickupOrder(int orderId, int orderNum, String time, String orderType, Eatery eatery, OrderStage currentStage, String pickupTime) {
+    public PickupOrder(String orderId, int orderNum, String time, String orderType, Eatery eatery, OrderStage currentStage, String pickupTime) {
     super(orderId, orderNum, time, orderType, eatery, currentStage);
     setPickupTime(pickupTime);
     }

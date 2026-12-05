@@ -2,7 +2,7 @@ package model;
 import java.util.ArrayList;
 
 public abstract class Order{
-    private int orderId;
+    private String orderId;
     private int orderNum;
     private String time;
     private String orderType;
@@ -10,7 +10,7 @@ public abstract class Order{
     private Eatery eatery;
     private OrderStage currentStage;
 
-    public Order(int orderId, int orderNum, String time, String orderType, Eatery eatery, OrderStage currentStage){
+    public Order(String orderId, int orderNum, String time, String orderType, Eatery eatery, OrderStage currentStage){
         setOrderId(orderId);
         setOrderNum(orderNum);
         setTime(time);
@@ -20,7 +20,7 @@ public abstract class Order{
         this.menuItems = new ArrayList<>();
     }
 
-    public void setOrderId(int orderId){
+    public void setOrderId(String orderId){
         this.orderId = orderId;
     }
     
@@ -57,7 +57,7 @@ public abstract class Order{
 
     }
     
-    public int getOrderId(){
+    public String getOrderId(){
         return this.orderId;
     }
 

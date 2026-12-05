@@ -16,11 +16,6 @@ public class MenuController {
         
     }
 
-    public MenuController(Repository repository, Eatery eatery) {
-        this.repository = repository;
-        setEatery(eatery);
-    }
-
     public boolean addItem(MenuItem item){
         if(repository.findMenuItemById(item.getItemId()) != null){
             return false;
