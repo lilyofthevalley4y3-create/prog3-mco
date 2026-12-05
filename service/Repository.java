@@ -51,17 +51,23 @@ public class Repository{
         return null;
     }
 
-    public void addEatery(Eatery eatery){
-        eateries.add(eatery);
+    public boolean addEatery(Eatery eatery){
+        if(eateries.contains(eatery)){
+            return false;
+        } else {
+            eateries.add(eatery);
+            return true;
+        }
     }
 
-    public void removeEatery(String eateryId) {
+    public boolean removeEatery(String eateryId) {
         for (int i = 0; i < eateries.size(); i++) {
             if (eateries.get(i).getEateryId().equals(eateryId)) {
                 eateries.remove(i);
-                return;
+                return true;
             }
         }
+        return false;
     }
 
     public Eatery findEateryById(String eateryId){
@@ -98,7 +104,7 @@ public class Repository{
         customers.add(customer);
     }
 
-    public Customer findCustomerById(int customerId){
+    public Customer findCustomerById(String customerId){
         for (Customer c : customers){
             if(c.getCustomerId() == customerId){
                 return c;
@@ -117,7 +123,7 @@ public class Repository{
         return false;
     }
 
-    public boolean removeCustomer(int customerId) {
+    public boolean removeCustomer(String customerId) {
         for (int i = 0; i < customers.size(); i++) {
             if (customers.get(i).getCustomerId() == customerId) {
                 customers.remove(i);
