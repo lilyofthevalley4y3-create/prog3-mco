@@ -49,9 +49,16 @@ public class EateryController {
             return true;
         } else return false;
     }
+    
     public boolean logIn(String email, String password) {
-        return account.getEmail().equals(email) && account.getPassword().equals(password);
+        Account foundAccount = repository.findAccountEmail(email);
+        if (foundAccount != null && foundAccount.getPassword().equals(password)) {
+            this.account = foundAccount; 
+            return true;
+        }
+        return false;
     }
+
     @Deprecated
     public boolean canManage(Account account, Eatery eatery) {
         return true;

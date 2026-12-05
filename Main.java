@@ -6,7 +6,6 @@ import ui.EateryMainFrame;
 import controller.EateryController;
 import controller.MenuController;
 import controller.OrderController;
-import model.Eatery;
 import service.Repository;
 
 public class Main {
@@ -17,7 +16,7 @@ public class Main {
         MenuController menuController = new MenuController(repository);
         OrderController orderController = new OrderController(repository);
 
-        EateryMainFrame eateryView = new EateryMainFrame();
+        EateryMainFrame eateryView = new EateryMainFrame(eateryController, menuController, orderController);
         eateryView.render();
 
     }

@@ -13,6 +13,7 @@ public class MenuController {
 
     public MenuController(Repository repository) {
         this.repository = repository;
+        
     }
 
     public MenuController(Repository repository, Eatery eatery) {

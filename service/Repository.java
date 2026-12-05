@@ -9,6 +9,7 @@ import model.MenuItem;
 import model.Ingredient;
 import model.Order;
 import model.OrderStage;
+import model.Role;
 
 public class Repository{
     private ArrayList<Account> accounts;
@@ -25,6 +26,16 @@ public class Repository{
         this.menuItems = new ArrayList<>();
         this.ingredients = new ArrayList<>();
         this.orders = new ArrayList<>();
+
+        seedData();
+    }
+
+    private void seedData(){
+        Account testAccount = new Account("ACC-01", "Juan", "Dela Cruz", "admin@eatery.com", "password123", Role.OWNER);
+        addAccount(testAccount);
+
+        Eatery testEatery = new Eatery("E01", "Main Kiosk", "09171234567", "Building A", true);
+        addEatery(testEatery);
     }
 
     public void addAccount(Account account){
