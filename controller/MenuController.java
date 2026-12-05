@@ -1,6 +1,6 @@
 package controller;
-import java.util.ArrayList;
 
+import java.util.ArrayList;
 import model.Category;
 import model.Eatery;
 import model.Ingredient;
@@ -9,73 +9,59 @@ import service.Repository;
 
 public class MenuController {
     private Repository repository;
-    private Eatery eatery;
 
     public MenuController(Repository repository) {
         this.repository = repository;
-        
     }
 
-    public MenuController(Repository repository, Eatery eatery) {
-        this.repository = repository;
-        setEatery(eatery);
-    }
-
-    public boolean addItem(MenuItem item) {
-        if (!repository.getAllMenuItems().contains(item)) {
-            repository.addMenuItem(item);
-            return true;
-        } else return false;
+    // Adds to the repository AND to that eatery's own menu so both stay in sync.
+    public boolean addItem(String eateryId, MenuItem item) {
+        boolean added = false;
+        if (item != null) {
+            Eatery target = repository.findEateryById(eateryId);
+            if (target != null && repository.findMenuItemById(item.getItemId()) == null) {
+                repository.addMenuItem(item);
+                target.addMenuItem(item);
+                added = true;
+            }
+        }
+        return added;
     }
 
     public boolean updateItem(MenuItem updatedItem) {
-        ArrayList<MenuItem> items = repository.getAllMenuItems();
-        for(int i = 0; i < items.size(); i++) {
-            if(items.get(i).getItemId().equals(updatedItem.getItemId())) {
-                items.set(i, updatedItem);
-                return true;
+        boolean updated = false;
+        if(updatedItem != null && repository.updateMenuItem(updatedItem)) {
+            for(Eatery e : repository.getAllEateries()) {
+                ArrayList<MenuItem> menu = e.getMenuItems();
+                for(int i = 0; i < menu.size(); i++) {
+                    if(menu.get(i).getItemId() == updatedItem.getItemId()) {
+                        menu.set(i, updatedItem);
+                    }
+                }
             }
+            updated = true;
         }
-        return false;
+        return updated;
     }
 
-    public boolean deleteItem(String itemId, MenuItem item) {
-        ArrayList<MenuItem> items = repository.getAllMenuItems();
-        for(int i = 0; i < items.size(); i++) {
-            if (items.get(i).getItemId().equals(itemId)) {
-                items.remove(item);
-                return true;
+    public boolean deleteItem(String itemId) {
+        if(repository.removeMenuItem(itemId)) {
+            for(Eatery e : repository.getAllEateries()) {
+                e.getMenuItems().removeIf(i -> i.getItemId() == itemId);
             }
+            return true;
         }
         return false;
     }
 
     public void updateItemAvailability(String itemId, MenuItem item, Ingredient ingredient) {
-        if(itemId == null || itemId.isEmpty() || !itemId.equals(item.getItemId())){
-            item.setAvailability(false);
-        } else setAvailability(item, ingredient);
-    }
-
-    public ArrayList<MenuItem> getMenu(Eatery eatery) {
-        return eatery.getMenuItems();
-    }
-
-    public ArrayList<MenuItem> getByCategory(Category category) {
-        return repository.getMenuItemsByCategory(category);
-    }
-
-    public ArrayList<MenuItem> getItems() {
-        return repository.getAllMenuItems();
-    }
-    public Eatery getEatery() {
-        return eatery;
-    }
-
-    public void setRepository(Repository repository) {
-        this.repository = repository;
-    }
-    public void setEatery(Eatery eatery) {
-        this.eatery = eatery;
+        if(item != null) {
+            if(itemId != item.getItemId()) {
+                item.setAvailability(false);
+            } else {
+                setAvailability(item, ingredient);
+            }
+        }
     }
 
     public void setAvailability(MenuItem item, Ingredient ingredient) {
@@ -86,5 +72,41 @@ public class MenuController {
                 item.setAvailability(ingredient.getIngredientAvailability());
             }
         }
+    }
+
+    public void refreshAvailability(MenuItem item) {
+        if(item != null) {
+            boolean allAvailable = true;
+            for(Ingredient ingredient : item.getIngredients()) {
+                if(!ingredient.getIngredientAvailability()) {
+                    allAvailable = false;
+                }
+            }
+            item.setAvailability(allAvailable);
+        }
+    }
+
+    public ArrayList<MenuItem> getMenu(Eatery eatery) {
+        ArrayList<MenuItem> menu = new ArrayList<>();
+        if(eatery != null) {
+            menu = eatery.getMenuItems();
+        }
+        return menu;
+    }
+
+    public ArrayList<MenuItem> getMenu(String eateryId) {
+        return getMenu(repository.findEateryById(eateryId));
+    }
+
+    public ArrayList<MenuItem> getByCategory(Category category) {
+        return repository.getMenuItemsByCategory(category);
+    }
+
+    public ArrayList<MenuItem> getItems() {
+        return repository.getAllMenuItems();
+    }
+
+    public void setRepository(Repository repository) {
+        this.repository = repository;
     }
 }

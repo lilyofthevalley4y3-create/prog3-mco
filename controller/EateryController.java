@@ -1,65 +1,65 @@
 package controller;
 
+import java.util.ArrayList;
 import model.Account;
 import model.Eatery;
 import service.Repository;
 
-import java.util.ArrayList;
-
 public class EateryController {
     private Repository repository;
-    private ArrayList<Eatery> eatery;
-    private Account account;
+    private Account account; // the currently logged-in account (session state, not stored data)
 
     public EateryController(Repository repository) {
         this.repository = repository;
-        this.eatery = repository.getAllEateries();
-    }
-
-    public EateryController(ArrayList<Eatery> eatery, Account account) {
-        setEatery(eatery);
-        setAccount(account);
     }
 
     public boolean registerEatery(Eatery newEatery) {
-        if(!eatery.contains(newEatery)) {
-            this.eatery.add(newEatery);
-            return true;
-        } else return false;
-    }
-    public boolean updateEatery(Eatery updatedEatery) {
-        for(int i = 0; i < eatery.size(); i++) {
-            if(eatery.get(i).getEateryId().equals(updatedEatery.getEateryId())) {
-                eatery.set(i, updatedEatery);
-                return true;
-            }
+        if (newEatery != null && newEatery.getEateryId() != null) {
+            return repository.addEatery(newEatery);
         }
         return false;
     }
-    public boolean deleteEatery(String eateryId, Eatery eatery) {
-        if(eatery.getEateryId().equals(eateryId)){
-            eatery = null;
-            return true;
-        } else return false;
+
+    public boolean updateEatery(Eatery updatedEatery) {
+        if (updatedEatery != null) {
+            return repository.updateEatery(updatedEatery);
+        }
+        return false;
+    }
+
+    public boolean deleteEatery(String eateryId) {
+        if (eateryId != null && !eateryId.isEmpty()) {
+            return repository.removeEatery(eateryId);
+        }
+        return false;
+    }
+
+    public Eatery getEatery(String eateryId) {
+        return repository.findEateryById(eateryId);
+    }
+
+    public ArrayList<Eatery> getEateries() {
+        return repository.getAllEateries();
     }
 
     public boolean addAccount(Account newAccount) {
-        if(account.getAccountId().equals(newAccount.getAccountId())) {
-            account = newAccount;
-            return true;
-        } else return false;
-    }
-    
-    public boolean logIn(String email, String password) {
-        Account foundAccount = repository.findAccountEmail(email);
-        if (foundAccount != null && foundAccount.getPassword().equals(password)) {
-            this.account = foundAccount; 
+        boolean added = false;
+        if (newAccount != null && repository.findAccountById(newAccount.getAccountId()) == null && repository.findAccountEmail(newAccount.getEmail()) == null) {
+            repository.addAccount(newAccount);
             return true;
         }
         return false;
     }
 
-    @Deprecated
+    public boolean logIn(String email, String password) {
+        Account found = repository.findAccountEmail(email);
+        if (found != null && found.getPassword().equals(password)) {
+            this.account = found;
+            return true;
+        }
+        return false;
+    }
+
     public boolean canManage(Account account, Eatery eatery) {
         return true;
     }
@@ -67,9 +67,7 @@ public class EateryController {
     public Account getAccount() {
         return account;
     }
-    public void setEatery(ArrayList<Eatery> eatery) {
-        this.eatery = eatery;
-    }
+
     public void setAccount(Account account) {
         this.account = account;
     }
