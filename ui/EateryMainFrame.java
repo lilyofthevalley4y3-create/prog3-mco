@@ -1,46 +1,38 @@
 package ui;
 
-import javax.swing.JFrame; 
-import javax.swing.JPanel; 
-import javax.swing.JLabel; 
-import javax.swing.JTextField; 
-import javax.swing.JButton; 
-
-import java.awt.BorderLayout;
+import javax.swing.*;
+import java.awt.*;
 
 public class EateryMainFrame extends JFrame {
-    private JFrame frame;
-    private JPanel panel;
-    private JLabel label;
-    private JTextField textfield;
-    private JButton button;
+    private CardLayout eateryView;
+    private Container container;
 
-    public EateryMainFrame(){
+    public EateryMainFrame() {
+        container = getContentPane();
+        eateryView = new CardLayout();
+        container.setLayout(eateryView);
         initialize();
     }
-    
-    public void initialize(){
-        frame = new JFrame();
-        frame.setTitle("Software for Stationary Eatery Kiosk");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setResizable(false);
-        frame.setSize(420, 420);
-        
-        panel = new JPanel();
-        label = new JLabel("Enter your name");
-        textfield = new JTextField(20);
-        button = new JButton("Save");
 
-        panel.add(label);
-        panel.add(textfield);
-        panel.add(button);
+    public void initialize() {
+        setTitle("Software for Stationary Eatery Kiosk");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setResizable(false);
+        setSize(420, 500);
+        setLocationRelativeTo(null);
 
-        frame.add(panel, BorderLayout.CENTER);
+        LogInPanel logInPanel = new LogInPanel(this);
+        EateryDashboard dashboard = new EateryDashboard(this);
+
+        container.add(logInPanel, "LOGIN");
+        container.add(dashboard, "DASHBOARD");
     }
 
-    public void render(){
-        this.frame.setVisible(true);
+    public void showScreen(String screenName) {
+        eateryView.show(container, screenName);
+    }
+
+    public void render() {
+        setVisible(true);
     }
 }
-
-

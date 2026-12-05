@@ -2,7 +2,7 @@ import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
 import ui.EateryMainFrame;
-import ui.PlaceOrderPanel;
+//import ui.PlaceOrderPanel;
 import controller.EateryController;
 import controller.OrderController;
 import model.Eatery;
