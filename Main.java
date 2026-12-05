@@ -1,14 +1,17 @@
-import model.Order;
+import javax.swing.JFrame;
+import javax.swing.SwingUtilities;
+
+import ui.MainFrame;
+import ui.PlaceOrderPanel;
+import controller.EateryController;
+import controller.OrderController;
+import model.Eatery;
+import service.Repository;
 
 public class Main {
     public static void main(String[] args) {
-        Order myOrder = new Order(100, 1, "5:15 PM", "Preparing", "Pickup") {};
+        MainFrame mainFrame = new MainFrame();
+        mainFrame.show();
 
-        myOrder.setStatus("Ready");
-
-        String receipt = myOrder.getReceipt();
-        System.out.println(receipt);
-
-        System.out.println("Current Status: " + myOrder.getStatus());
     }
 }
