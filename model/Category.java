@@ -4,7 +4,7 @@ public enum Category {
     BUDGET_MEALS,
     SOLO_MEALS,
     PROMOS,
-    DESERT,
+    DESSERT,
     BEVERAGES,
     ADDONS
 }

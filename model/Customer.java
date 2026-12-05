@@ -4,15 +4,15 @@ import service.Repository;
 import java.util.ArrayList;
 
 public class Customer{
-    private int customerId;
+    private String customerId;
     private String customerName;
 
-    public Customer(int customerId, String customerName){
+    public Customer(String customerId, String customerName){
         setCustomerId(customerId);
         setCustomerName(customerName);
     }
 
-    public void setCustomerId(int customerId){
+    public void setCustomerId(String customerId){
         this.customerId = customerId;
     }
 
@@ -20,7 +20,7 @@ public class Customer{
         this.customerName = customerName;
     }
 
-    public int getCustomerId(){
+    public String getCustomerId(){
         return this.customerId;
     }
 
