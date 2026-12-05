@@ -9,6 +9,7 @@ public abstract class Order{
     private ArrayList<MenuItem> menuItems;
     private Eatery eatery;
     private OrderStage currentStage;
+    private Customer customer;
 
     public Order(String orderId, int orderNum, String time, String orderType, Eatery eatery, OrderStage currentStage){
         setOrderId(orderId);
@@ -18,6 +19,14 @@ public abstract class Order{
         setEatery(eatery);
         setCurrentStage(currentStage);
         this.menuItems = new ArrayList<>();
+    }
+
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
+    }
+
+    public Customer getCustomer() {
+        return this.customer;
     }
 
     public void setOrderId(String orderId){

@@ -7,7 +7,7 @@ import service.Repository;
 
 public class EateryController {
     private Repository repository;
-    private Account account; // the currently logged-in account (session state, not stored data)
+    private Account account;
 
     public EateryController(Repository repository) {
         this.repository = repository;

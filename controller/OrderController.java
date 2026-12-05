@@ -12,7 +12,6 @@ public class OrderController {
         this.repository = repository;
     }
 
-    // contains() relies on Order.equals(), so define equals() by order ID in Order.
     public boolean placeOrder(Order order) {
         if(order != null && !repository.getAllOrders().contains(order)) {
             repository.addOrder(order);
@@ -37,4 +36,9 @@ public class OrderController {
     public ArrayList<Order> getOrderList(String eateryId) {
         return repository.getOrdersByEateryId(eateryId);
     }
+
+    public ArrayList<Order> getOrderList() {
+        return repository.getAllOrders(); 
+    }
+
 }

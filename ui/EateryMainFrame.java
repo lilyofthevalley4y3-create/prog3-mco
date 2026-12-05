@@ -15,6 +15,10 @@ public class EateryMainFrame extends JFrame {
     private EateryController eateryController;
     private MenuController menuController;
     private OrderController orderController;
+    private LogInPanel logInPanel;
+    private EateryDashboard dashboard;
+    private ManageMenuPanel manageMenu;
+    
 
     public EateryMainFrame(EateryController eateryController, MenuController menuController, OrderController orderController) {
         this.eateryController = eateryController;
@@ -33,9 +37,9 @@ public class EateryMainFrame extends JFrame {
         setSize(600, 750);
         setLocationRelativeTo(null);
 
-        LogInPanel logInPanel = new LogInPanel(this, eateryController);
-        EateryDashboard dashboard = new EateryDashboard(this, eateryController, orderController);
-        ManageMenuPanel manageMenu = new ManageMenuPanel(this, eateryController, menuController);
+        logInPanel = new LogInPanel(this, eateryController);
+        dashboard = new EateryDashboard(this, eateryController, orderController);
+        manageMenu = new ManageMenuPanel(this, eateryController, menuController);
 
         container.add(logInPanel, "LOGIN");
         container.add(dashboard, "DASHBOARD");
@@ -43,6 +47,9 @@ public class EateryMainFrame extends JFrame {
     }
 
     public void showScreen(String screenName) {
+        if (screenName.equals("DASHBOARD")) {
+        dashboard.refreshUserInfo();
+        }
         eateryView.show(container, screenName);
     }
 
