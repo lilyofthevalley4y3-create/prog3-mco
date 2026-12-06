@@ -1,7 +1,8 @@
 package model;
+import java.io.Serializable;
 import java.util.ArrayList;
 
-public abstract class Order{
+public abstract class Order implements Billable {
     private String orderId;
     private int orderNum;
     private String time;
@@ -61,9 +62,12 @@ public abstract class Order{
         return this.currentStage;
     }
 
-    public void addMenuItem(MenuItem item){
-        this.menuItems.add(item);
-
+    public boolean addMenuItem(MenuItem item){
+        if(item != null) {
+            this.menuItems.add(item);
+            return true;
+        }
+        return false;
     }
     
     public String getOrderId(){
@@ -88,21 +92,39 @@ public abstract class Order{
 
     public abstract double computeTotal();
 
-    public String getReceipt() {
+    @Override
+    public double getAmount(){
+        return computeTotal();
+    }
+
+    protected double getItemsTotal(){
+        double total = 0.0;
+        for(MenuItem item : menuItems){
+            total += item.getBasePrice();
+        }
+        return total;
+    }
+
+    @Override
+    public String getBreakdown() {
         String itemsList = "";
         for (MenuItem item : menuItems) {
             itemsList += "\n  - " + item.getName() + " (" + item.getBasePrice() + ")";
         }
+        return itemsList;
+    }
 
+    public String getReceipt() {
+        String stage = "";
+        if (getCurrentStage() != null) {
+            stage = getCurrentStage().getOrderStageName();
+        }
         return "Order ID: " + getOrderId() +
                 "\nOrder Number: " + getOrderNum() +
                 "\nOrder Type: " + getOrderType() +
                 "\nTime: " + getTime() +
-                "\nStatus: " + getCurrentStage().getOrderStageName() +
-                "\nItems: " + itemsList +
-                "\nTotal: " + computeTotal() + "\n";
+                "\nStatus: " + stage +
+                "\nItems:" + getBreakdown() +
+                "\nTotal: " + getAmount() + "\n";
     }
-
-
-
 }

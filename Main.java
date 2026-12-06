@@ -1,8 +1,5 @@
-import javax.swing.JFrame;
-import javax.swing.SwingUtilities;
-
+import ui.CustomerMainFrame;
 import ui.EateryMainFrame;
-//import ui.PlaceOrderPanel;
 import controller.EateryController;
 import controller.MenuController;
 import controller.OrderController;
@@ -19,5 +16,7 @@ public class Main {
         EateryMainFrame eateryView = new EateryMainFrame(eateryController, menuController, orderController);
         eateryView.render();
 
+        CustomerMainFrame customerView = new CustomerMainFrame(eateryController, menuController, orderController);
+        customerView.render();
     }
 }
