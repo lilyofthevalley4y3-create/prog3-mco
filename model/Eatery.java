@@ -8,7 +8,7 @@ public class Eatery {
     private String location;
     private boolean status; 
     private ArrayList<MenuItem> menuItems;
-
+    private ArrayList<Ingredient> ingredients; 
 
     public Eatery(String eateryId, String eateryName, String contactNum, String location, boolean status){
         setEateryId(eateryId);
@@ -17,6 +17,7 @@ public class Eatery {
         setLocation(location);
         setStatus(status);
         this.menuItems = new ArrayList<>();
+        this.ingredients = new ArrayList<>();
     }
 
     public void setEateryId(String eateryId){
@@ -61,6 +62,10 @@ public class Eatery {
 
     public ArrayList<MenuItem> getMenuItems(){
         return this.menuItems;
+    }
+
+    public ArrayList<Ingredient> getAllIngredients() {
+        return this.ingredients;
     }
 
     public void addMenuItem(MenuItem item){

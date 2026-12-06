@@ -22,6 +22,7 @@ public class EateryDashboard extends JPanel implements ActionListener {
     private JLabel roleLabel;
     private JButton manageMenuButton;
     private JButton logoutButton;
+    private JButton manageIngredientsButton;
 
     private DefaultTableModel tableModel;
     private JTable orderTable;
@@ -54,14 +55,17 @@ public class EateryDashboard extends JPanel implements ActionListener {
         leftPanel.add(roleLabel);
 
         manageMenuButton = new JButton("Manage Menu");
+        manageIngredientsButton = new JButton("Manage Ingredients");
         logoutButton = new JButton("Log Out");
         manageMenuButton.addActionListener(this);
+        manageIngredientsButton.addActionListener(this);
         logoutButton.addActionListener(this);
 
         header.add(leftPanel, BorderLayout.WEST);
 
         JPanel rightPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         rightPanel.add(manageMenuButton);
+        rightPanel.add(manageIngredientsButton);
         rightPanel.add(logoutButton);
 
         header.add(leftPanel, BorderLayout.WEST);
@@ -168,6 +172,8 @@ public class EateryDashboard extends JPanel implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         if(e.getSource() == manageMenuButton){
             mainFrame.showScreen("MANAGE MENU");
+        } else if (e.getSource() == manageIngredientsButton) {
+            mainFrame.showScreen("MANAGE INGREDIENTS");
         } else if(e.getSource() == logoutButton){
             mainFrame.showScreen("LOGIN");
         } else if(e.getSource() == updateStatusButton){
