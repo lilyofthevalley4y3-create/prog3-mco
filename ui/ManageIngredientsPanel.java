@@ -49,7 +49,7 @@ public class ManageIngredientsPanel extends JPanel implements ActionListener {
 
         JPanel topPanel = new JPanel(new BorderLayout());
         JPanel searchPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        searchField = new JTextField(12);
+        searchField = new JTextField(10);
         searchButton = new JButton("Search");
         showAllButton = new JButton("Show All");
         backButton = new JButton("Dashboard");
@@ -58,7 +58,7 @@ public class ManageIngredientsPanel extends JPanel implements ActionListener {
         showAllButton.addActionListener(this);
         backButton.addActionListener(this);
 
-        searchPanel.add(new JLabel("Search Menu Item ID/Name:"));
+        searchPanel.add(new JLabel("Search Ingredient Item ID/Name:"));
         searchPanel.add(searchField);
         searchPanel.add(searchButton);
         searchPanel.add(showAllButton);

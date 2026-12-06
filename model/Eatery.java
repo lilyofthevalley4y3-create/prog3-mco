@@ -1,7 +1,7 @@
 package model;
 import java.util.ArrayList;
 
-public class Eatery {
+public class Eatery extends User{
     private String eateryId;
     private String eateryName;
     private String contactNum;
@@ -11,6 +11,7 @@ public class Eatery {
     private ArrayList<Ingredient> ingredients; 
 
     public Eatery(String eateryId, String eateryName, String contactNum, String location, boolean status){
+        super(eateryId, eateryName);
         setEateryId(eateryId);
         setEateryName(eateryName);
         setContactNum(contactNum);

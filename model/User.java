@@ -9,6 +9,14 @@ public abstract class User {
         setDisplayName(displayName);
     }
 
+    public String getUserId(){
+        return this.userId;
+    }
+
+    public String getDisplayName(){
+        return this.displayName;
+    }
+
     public void setUserId(String userId){
         this.userId = userId;
     }
@@ -17,13 +25,6 @@ public abstract class User {
         this.displayName = displayName;
     }
 
-    public String getUserId(){
-        return this.userId;
-    }
-
-    public String getDisplayName(){
-        return this.displayName;
-    }
     public abstract void displayScreen();
    
 }

@@ -1,15 +1,11 @@
 package model;
-import service.Repository;
 
-import java.util.ArrayList;
-
-public class Customer{
+public class Customer extends User{
     private String customerId;
     private String customerName;
 
     public Customer(String customerId, String customerName){
-        setCustomerId(customerId);
-        setCustomerName(customerName);
+        super(customerId, customerName);
     }
 
     public void setCustomerId(String customerId){
@@ -30,6 +26,10 @@ public class Customer{
 
     public void makeReview(){
 
+    }
+    
+    @Override
+    public void displayScreen() {
     }
 
 }

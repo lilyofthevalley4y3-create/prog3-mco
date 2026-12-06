@@ -10,8 +10,10 @@ import model.Ingredient;
 import model.Order;
 import model.OrderStage;
 import model.Role;
+import model.User;
 
 public class Repository{
+    private ArrayList<User> users;
     private ArrayList<Account> accounts;
     private ArrayList<Eatery> eateries;
     private ArrayList<Customer> customers;
@@ -21,6 +23,7 @@ public class Repository{
     private ArrayList<OrderStage> orderStages;
 
     public Repository(){
+        this.users = new ArrayList<>();
         this.accounts = new ArrayList<>();
         this.eateries = new ArrayList<>();
         this.customers = new ArrayList<>();
@@ -112,6 +115,7 @@ public class Repository{
             return false;
         } else {
             eateries.add(eatery);
+            users.add(eatery);
             return true;
         }
     }
@@ -157,6 +161,7 @@ public class Repository{
     }
 
     public void addCustomer(Customer customer) {
+        users.add(customer);
         customers.add(customer);
     }
 
