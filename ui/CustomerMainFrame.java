@@ -28,6 +28,8 @@ public class CustomerMainFrame extends JFrame {
         this.orderController = orderController;
         this.container.setLayout(this.customerView);
         this.initialize();
+
+
     }
 
     public void initialize() {
@@ -52,6 +54,7 @@ public class CustomerMainFrame extends JFrame {
         } else if (screenName.equals("PLACE ORDER")) {
             placeOrderPanel.refresh();
         }
+        
         this.customerView.show(this.container, screenName);
     }
 

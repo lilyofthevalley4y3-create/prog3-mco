@@ -104,6 +104,13 @@ public class EateryDashboard extends JPanel implements ActionListener {
                 stageCombo.setSelectedItem(tableModel.getValueAt(row, 4).toString());
             }
         });
+
+        javax.swing.Timer autoRefreshTimer = new javax.swing.Timer(1500, e -> {
+            if (isShowing() && eateryController.getAccount() != null) {
+                loadOrders();
+            }
+        });
+        autoRefreshTimer.start();
     }
 
     public void refreshUserInfo() {

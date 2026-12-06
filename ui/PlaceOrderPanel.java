@@ -118,6 +118,26 @@ public class PlaceOrderPanel extends JPanel implements ActionListener {
         center.add(menuPanel);
         center.add(cartPanel);
         add(center, BorderLayout.CENTER);
+
+        javax.swing.Timer liveMenuTimer = new javax.swing.Timer(1000, e -> {
+            if (isShowing()) {
+                int selectedRow = menuTable.getSelectedRow();
+                String selectedId = (selectedRow >= 0) ? menuTableModel.getValueAt(selectedRow, 0).toString() : null;
+
+                loadMenu();
+
+                if (selectedId != null) {
+                    for (int i = 0; i < menuTableModel.getRowCount(); i++) {
+                        if (menuTableModel.getValueAt(i, 0).toString().equals(selectedId)) {
+                            menuTable.setRowSelectionInterval(i, i);
+                            break;
+                        }
+                    }
+                }
+            }
+        });
+        liveMenuTimer.start();
+
     }
 
     public void refresh() {

@@ -72,6 +72,13 @@ public class OrderDashboard extends JPanel implements ActionListener {
         ordersPanel.add(ordersButtons, BorderLayout.SOUTH);
 
         add(ordersPanel, BorderLayout.CENTER);
+
+        javax.swing.Timer autoRefreshTimer = new javax.swing.Timer(1500, e -> {
+            if (isShowing() && mainFrame.getCurrentCustomer() != null) {
+                loadMyOrders();
+            }
+        });
+        autoRefreshTimer.start();
     }
 
     public void refresh() {

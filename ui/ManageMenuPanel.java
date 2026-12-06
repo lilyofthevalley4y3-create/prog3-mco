@@ -242,7 +242,8 @@ public class ManageMenuPanel extends JPanel implements ActionListener {
                 JOptionPane.showMessageDialog(this, "Select or enter an Item ID to delete.");
                 return;
             }
-            if (menuController.deleteItem(id)) {
+            
+            if (menuController.deleteItem(currentEatery(), id)) {
                 JOptionPane.showMessageDialog(this, "Menu item deleted!");
                 refreshMenu();
                 clearForm();

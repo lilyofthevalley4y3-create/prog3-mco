@@ -35,15 +35,26 @@ public class MenuController {
         return false;
     }
 
-    public boolean deleteItem(String itemId) {
+    public boolean deleteItem(Eatery targetEatery, String itemId) {
+        boolean removed = false;
         ArrayList<MenuItem> items = repository.getAllMenuItems();
         for(int i = 0; i < items.size(); i++) {
             if (items.get(i).getItemId().equalsIgnoreCase(itemId)) {
                 items.remove(i);
-                return true;
+                removed =  true;
             }
         }
-        return false;
+
+        if(targetEatery != null){
+            ArrayList<MenuItem> menu = targetEatery.getMenuItems();
+            for (int i = 0; i < menu.size(); i++) {
+                if (menu.get(i).getItemId().equalsIgnoreCase(itemId)) {
+                    menu.remove(i);
+                    break;
+                }
+            }
+        }
+        return removed;
     }
 
     public ArrayList<MenuItem> searchItems(Eatery eatery, String target) {

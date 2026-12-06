@@ -6,7 +6,7 @@ import model.Eatery;
 import service.Repository;
 
 public class EateryController {
-    private Repository repository;
+    private final Repository repository;
     private Account account;
 
     public EateryController(Repository repository) {
@@ -35,6 +35,10 @@ public class EateryController {
     }
 
     public Eatery getEatery(String eateryId) {
+        return repository.findEateryById(eateryId);
+    }
+
+    public Eatery getEateryId(String eateryId) {
         return repository.findEateryById(eateryId);
     }
 
