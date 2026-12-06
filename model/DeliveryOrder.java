@@ -28,11 +28,6 @@ public class DeliveryOrder extends Order {
 
     @Override 
     public double computeTotal(){
-        double total =  0.0;
-        for(MenuItem item : getMenuItems()){
-            total += item.getBasePrice();
-        }
-        return total + getDeliveryFee();
+        return getItemsTotal() + getDeliveryFee();
     }
-
 }

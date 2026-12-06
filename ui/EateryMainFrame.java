@@ -18,7 +18,7 @@ public class EateryMainFrame extends JFrame {
     private LogInPanel logInPanel;
     private EateryDashboard dashboard;
     private ManageMenuPanel manageMenu;
-    
+
 
     public EateryMainFrame(EateryController eateryController, MenuController menuController, OrderController orderController) {
         this.eateryController = eateryController;
@@ -48,7 +48,9 @@ public class EateryMainFrame extends JFrame {
 
     public void showScreen(String screenName) {
         if (screenName.equals("DASHBOARD")) {
-        dashboard.refreshUserInfo();
+            dashboard.refreshUserInfo();
+        } else if (screenName.equals("MANAGE MENU")) {
+            manageMenu.refreshMenu();
         }
         eateryView.show(container, screenName);
     }

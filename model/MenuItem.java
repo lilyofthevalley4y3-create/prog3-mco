@@ -14,6 +14,9 @@ public class MenuItem {
     public MenuItem(String itemId, String name, String description, Category category,
                     double basePrice, boolean availability, Ingredient ingredients) {
         this.ingredients = new ArrayList<>();
+        if(ingredients != null) {
+            addIngredient(ingredients);
+        }
         setItemId(itemId);
         setName(name);
         setDescription(description);

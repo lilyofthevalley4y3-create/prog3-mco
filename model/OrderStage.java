@@ -4,7 +4,7 @@ public class OrderStage{
     private String orderStageId;
     private String orderStageName;
 
-    public OrderStage(){
+    public OrderStage(String orderStageId, String orderStageName){
         setOrderStageId(orderStageId);
         setOrderStageName(orderStageName);
     }

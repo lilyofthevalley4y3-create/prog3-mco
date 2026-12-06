@@ -7,6 +7,7 @@ public class Account {
     private String email;
     private String password;
     private Role role;
+    private String eateryId;
 
     public Account(String accountId, String firstName, String lastName, String email, String password, Role role) {
         setAccountId(accountId);
@@ -35,6 +36,9 @@ public class Account {
     public Role getRole() {
         return role;
     }
+    public String getEateryId() {
+        return eateryId;
+    }
 
     public void setAccountId(String accountId) {
         this.accountId = accountId;
@@ -53,5 +57,8 @@ public class Account {
     }
     public void setRole(Role role) {
         this.role = role;
+    }
+    public void setEateryId(String eateryId) {
+        this.eateryId = eateryId;
     }
 }

@@ -3,6 +3,7 @@ package ui;
 import controller.EateryController;
 import controller.MenuController;
 import model.Category;
+import model.Eatery;
 import model.MenuItem;
 
 import javax.swing.*;
@@ -45,7 +46,7 @@ public class ManageMenuPanel extends JPanel implements ActionListener {
         setLayout(new BorderLayout(10, 10));
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
- 
+
         JPanel topPanel = new JPanel(new BorderLayout());
         JPanel searchPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         searchField = new JTextField(12);
@@ -133,21 +134,28 @@ public class ManageMenuPanel extends JPanel implements ActionListener {
         bottomPanel.add(buttonPanel, BorderLayout.SOUTH);
         add(bottomPanel, BorderLayout.SOUTH);
 
-        loadTable(menuController.getItems());
     }
 
     private void loadTable(ArrayList<MenuItem> items) {
         tableModel.setRowCount(0);
         for (MenuItem item : items) {
             tableModel.addRow(new Object[]{
-                item.getItemId(),
-                item.getName(),
-                item.getDescription(),
-                item.getCategory(),
-                item.getBasePrice(),
-                item.getAvailability()
+                    item.getItemId(),
+                    item.getName(),
+                    item.getDescription(),
+                    item.getCategory(),
+                    item.getBasePrice(),
+                    item.getAvailability()
             });
         }
+    }
+
+    private Eatery currentEatery() {
+        return eateryController.getEatery(eateryController.getAccount().getEateryId());
+    }
+
+    public void refreshMenu() {
+        loadTable(menuController.getMenu(currentEatery()));
     }
 
     private void clearForm() {
@@ -164,11 +172,11 @@ public class ManageMenuPanel extends JPanel implements ActionListener {
             mainFrame.showScreen("DASHBOARD");
 
         } else if (e.getSource() == searchButton) {
-            loadTable(menuController.searchItems(searchField.getText()));
+            loadTable(menuController.searchItems(currentEatery(), searchField.getText()));
 
         } else if (e.getSource() == showAllButton) {
             searchField.setText("");
-            loadTable(menuController.getItems());
+            refreshMenu();
 
         } else if (e.getSource() == clearButton) {
             clearForm();
@@ -188,9 +196,9 @@ public class ManageMenuPanel extends JPanel implements ActionListener {
                 }
 
                 MenuItem newItem = new MenuItem(id, name, desc, category, price, available, null);
-                if (menuController.addItem(newItem)) {
+                if (menuController.addItem(eateryController.getAccount().getEateryId(), newItem)) {
                     JOptionPane.showMessageDialog(this, "Menu item added!");
-                    loadTable(menuController.getItems());
+                    refreshMenu();
                     clearForm();
                 } else {
                     JOptionPane.showMessageDialog(this, "Item ID already exists.", "Error", JOptionPane.ERROR_MESSAGE);
@@ -218,7 +226,7 @@ public class ManageMenuPanel extends JPanel implements ActionListener {
                 MenuItem updatedItem = new MenuItem(id, name, desc, category, price, available, null);
                 if (menuController.updateItem(updatedItem)) {
                     JOptionPane.showMessageDialog(this, "Menu item updated!");
-                    loadTable(menuController.getItems());
+                    refreshMenu();
                 } else {
                     JOptionPane.showMessageDialog(this, "Item ID not found.", "Error", JOptionPane.ERROR_MESSAGE);
                 }
@@ -236,12 +244,12 @@ public class ManageMenuPanel extends JPanel implements ActionListener {
             }
             if (menuController.deleteItem(id)) {
                 JOptionPane.showMessageDialog(this, "Menu item deleted!");
-                loadTable(menuController.getItems());
+                refreshMenu();
                 clearForm();
             } else {
                 JOptionPane.showMessageDialog(this, "Item ID not found.", "Error", JOptionPane.ERROR_MESSAGE);
-}
-}
-}
+            }
+        }
+    }
 }
 

@@ -2,6 +2,8 @@ package ui;
 
 import controller.EateryController;
 import controller.OrderController;
+import model.Order;
+import model.OrderStage;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 
@@ -20,10 +22,14 @@ public class EateryDashboard extends JPanel implements ActionListener {
     private JLabel roleLabel;
     private JButton manageMenuButton;
     private JButton logoutButton;
-    
+
     private DefaultTableModel tableModel;
     private JTable orderTable;
     private JScrollPane scrollPane;
+
+    private JComboBox<String> stageCombo;
+    private JButton updateStatusButton;
+    private JButton refreshButton;
 
     public EateryDashboard(EateryMainFrame mainFrame, EateryController eateryController, OrderController orderController) {
         this.mainFrame = mainFrame;
@@ -39,7 +45,7 @@ public class EateryDashboard extends JPanel implements ActionListener {
 
         name = new JLabel();
         roleLabel = new JLabel();
-        
+
         leftPanel = new JPanel();
         leftPanel.setLayout(new BoxLayout(leftPanel, BoxLayout.Y_AXIS));
         leftPanel.add(mainLabel);
@@ -72,24 +78,48 @@ public class EateryDashboard extends JPanel implements ActionListener {
         };
 
         orderTable = new JTable(tableModel);
-        scrollPane = new JScrollPane(orderTable); 
+        scrollPane = new JScrollPane(orderTable);
         scrollPane.setBorder(BorderFactory.createEmptyBorder(0, 20, 20, 20));
         add(scrollPane, BorderLayout.CENTER);
+
+        JPanel statusPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
+        statusPanel.setBorder(BorderFactory.createEmptyBorder(0, 20, 15, 20));
+        stageCombo = new JComboBox<>();
+        for (OrderStage stage : orderController.getStages()) {
+            stageCombo.addItem(stage.getOrderStageName());
+        }
+        updateStatusButton = new JButton("Update Status");
+        refreshButton = new JButton("Refresh");
+        updateStatusButton.addActionListener(this);
+        refreshButton.addActionListener(this);
+        statusPanel.add(new JLabel("Set selected order to:"));
+        statusPanel.add(stageCombo);
+        statusPanel.add(updateStatusButton);
+        statusPanel.add(refreshButton);
+        add(statusPanel, BorderLayout.SOUTH);
+
+        orderTable.getSelectionModel().addListSelectionListener(e -> {
+            int row = orderTable.getSelectedRow();
+            if (row >= 0) {
+                stageCombo.setSelectedItem(tableModel.getValueAt(row, 4).toString());
+            }
+        });
     }
 
     public void refreshUserInfo() {
-    if (eateryController.getAccount() != null) {
-        String fullName = eateryController.getAccount().getFirstName() + " " + eateryController.getAccount().getLastName();
-        name.setText("Welcome, " + fullName);
-        String role = eateryController.getAccount().getRole().toString();
-        roleLabel.setText(role);
+        if (eateryController.getAccount() != null) {
+            String fullName = eateryController.getAccount().getFirstName() + " " + eateryController.getAccount().getLastName();
+            name.setText("Welcome, " + fullName);
+            String role = eateryController.getAccount().getRole().toString();
+            roleLabel.setText(role);
         }
         loadOrders();
     }
 
     public void loadOrders() {
         tableModel.setRowCount(0);
-        for (model.Order order : orderController.getOrderList()) {
+        String eateryId = eateryController.getAccount().getEateryId();
+        for (model.Order order : orderController.getOrderList(eateryId)) {
             String customerName = "";
             if (order.getCustomer() != null) {
                 customerName = order.getCustomer().getCustomerName();
@@ -101,12 +131,29 @@ public class EateryDashboard extends JPanel implements ActionListener {
             }
 
             tableModel.addRow(new Object[]{
-                order.getOrderId(),
-                customerName,
-                order.getOrderType(),
-                String.format("%.2f", order.computeTotal()),
-                status
+                    order.getOrderId(),
+                    customerName,
+                    order.getOrderType(),
+                    String.format("%.2f", order.computeTotal()),
+                    status
             });
+        }
+    }
+
+    private void updateSelectedOrderStatus() {
+        int row = orderTable.getSelectedRow();
+        if (row < 0) {
+            JOptionPane.showMessageDialog(this, "Select an order first.");
+        } else {
+            String orderId = tableModel.getValueAt(row, 0).toString();
+            Order order = orderController.getOrder(orderId);
+            OrderStage stage = orderController.getStage((String) stageCombo.getSelectedItem());
+            if (orderController.updateStage(order, stage)) {
+                JOptionPane.showMessageDialog(this, "Order " + orderId + " is now " + stage.getOrderStageName() + ".");
+                loadOrders();
+            } else {
+                JOptionPane.showMessageDialog(this, "Could not update the order.", "Error", JOptionPane.ERROR_MESSAGE);
+            }
         }
     }
 
@@ -116,6 +163,10 @@ public class EateryDashboard extends JPanel implements ActionListener {
             mainFrame.showScreen("MANAGE MENU");
         } else if(e.getSource() == logoutButton){
             mainFrame.showScreen("LOGIN");
+        } else if(e.getSource() == updateStatusButton){
+            updateSelectedOrderStatus();
+        } else if(e.getSource() == refreshButton){
+            loadOrders();
         }
     }
 }

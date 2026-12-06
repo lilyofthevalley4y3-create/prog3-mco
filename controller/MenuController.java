@@ -16,7 +16,7 @@ public class MenuController {
         
     }
 
-    public boolean addItem(MenuItem item){
+    public boolean addItem(String eateryId, MenuItem item){
         if(repository.findMenuItemById(item.getItemId()) != null){
             return false;
         }
@@ -46,21 +46,18 @@ public class MenuController {
         return false;
     }
 
-    public ArrayList<MenuItem> searchItems(String target) {
-        if (target == null || target.trim().isEmpty()) {
-            return repository.getAllMenuItems();
-        }
+    public ArrayList<MenuItem> searchItems(Eatery eatery, String target) {
         ArrayList<MenuItem> results = new ArrayList<>();
-        for (MenuItem item : repository.getAllMenuItems()) {
-            if (item.getItemId().toLowerCase().contains(target.toLowerCase()) ||
-                item.getName().toLowerCase().contains(target.toLowerCase())) {
+        for (MenuItem item : getMenu(eatery)) {
+            if (target == null || target.trim().isEmpty() || item.getItemId().toLowerCase().contains(target.toLowerCase())
+                    || item.getName().toLowerCase().contains(target.toLowerCase())) {
                 results.add(item);
             }
         }
         return results;
     }
 
-        public boolean addIngredient(Ingredient ingredient) {
+    public boolean addIngredient(Ingredient ingredient) {
         ArrayList<Ingredient> ingredientList = repository.getAllIngredients();
         for (Ingredient i : ingredientList) {
             if (i.getIngredientId().equalsIgnoreCase(ingredient.getIngredientId())) {
