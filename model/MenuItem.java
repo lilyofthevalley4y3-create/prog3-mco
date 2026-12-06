@@ -2,7 +2,7 @@ package model;
 
 import java.util.ArrayList;
 
-public class MenuItem {
+public class MenuItem implements Discountable {
     private String itemId;
     private String name;
     private String description;
@@ -10,6 +10,7 @@ public class MenuItem {
     private double basePrice;
     private boolean availability;
     private ArrayList<Ingredient> ingredients;
+    private double discountPercent = 0;
 
     public MenuItem(String itemId, String name, String description, Category category,
                     double basePrice, boolean availability, Ingredient ingredients) {
@@ -32,7 +33,8 @@ public class MenuItem {
                 "\nCategory: " + getCategory() +
                 "\nPrice: " + getBasePrice() +
                 "\nAvailability: " + getAvailability() +
-                "\nIngredients: " + getIngredients();
+                "\nIngredients: " + getIngredients() +
+                "\nDiscount: " + getDiscountPercent() + "%";
     }
 
     public String getItemId() {
@@ -83,5 +85,27 @@ public class MenuItem {
             throw new IllegalArgumentException("Ingredient cannot be null");
         }
         this.ingredients.add(ingredient);
+    }
+
+    @Override
+    public void applyDiscount(double percent) {
+        if (percent < 0 || percent > 100) {
+            throw new IllegalArgumentException("Discount must be between 0 and 100");
+        } else this.discountPercent = percent;
+    }
+
+    @Override
+    public double getDiscountPercent() {
+        return discountPercent;
+    }
+
+    @Override
+    public double getDiscountAmount() {
+        return basePrice * discountPercent / 100;
+    }
+
+    @Override
+    public double getDiscountedTotal() {
+        return basePrice - getDiscountAmount();
     }
 }

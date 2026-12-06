@@ -72,7 +72,8 @@ public class Repository{
         seedItem(mcdo, "M05", "Big Mac", "Double beef patty burger", Category.SOLO_MEALS, 189.0, patty, bun);
         seedItem(mcdo, "M06", "Chicken McDo w/ Rice", "1pc crispy chicken with rice", Category.BUDGET_MEALS, 99.0, chicken, rice);
         seedItem(mcdo, "M07", "Large Fries", "Golden french fries", Category.ADDONS, 79.0, potato);
-        seedItem(mcdo, "M08", "McFlurry", "Soft serve with toppings", Category.DESSERT, 75.0, iceCream);
+        seedItem(mcdo, "M08", "McFlurry", "Soft serve with toppings", Category.PROMOS, 75.0, iceCream);
+        findMenuItemById("M08").applyDiscount(20);
     }
 
     private Ingredient seedIngredient(String id, String name, boolean available){

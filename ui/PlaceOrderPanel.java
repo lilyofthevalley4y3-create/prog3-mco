@@ -76,7 +76,7 @@ public class PlaceOrderPanel extends JPanel implements ActionListener {
         header.add(headerRight, BorderLayout.EAST);
         add(header, BorderLayout.NORTH);
 
-        String[] menuColumns = {"Item ID", "Name", "Category", "Price"};
+        String[] menuColumns = {"Item ID", "Name", "Category", "Price", "Discount"};
         menuTableModel = new DefaultTableModel(menuColumns, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -165,7 +165,8 @@ public class PlaceOrderPanel extends JPanel implements ActionListener {
                             item.getItemId(),
                             item.getName(),
                             item.getCategory(),
-                            String.format("%.2f", item.getBasePrice())
+                            String.format("%.2f", item.getDiscountedTotal()),
+                            discountText(item)
                     });
                 }
             }
@@ -189,6 +190,14 @@ public class PlaceOrderPanel extends JPanel implements ActionListener {
             total += OrderController.DELIVERY_FEE;
         }
         totalLabel.setText("Total: " + String.format("%.2f", total));
+    }
+
+    private String discountText(MenuItem item) {
+        String text = "-";
+        if (item.getDiscountPercent() > 0) {
+            text = String.format("%.0f%% off", item.getDiscountPercent());
+        }
+        return text;
     }
 
     @Override
