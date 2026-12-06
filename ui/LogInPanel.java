@@ -17,6 +17,8 @@ public class LogInPanel extends JPanel implements ActionListener {
     private JPasswordField passwordField;
     private JButton enterButton;
 
+    private JPanel panel;
+
     public LogInPanel(EateryMainFrame mainFrame, EateryController eateryController) {
         this.mainFrame = mainFrame;
         this.eateryController = eateryController;
@@ -28,11 +30,17 @@ public class LogInPanel extends JPanel implements ActionListener {
 
         enterButton.addActionListener(this);
 
-        add(emailLabel, BorderLayout.WEST);
-        add(emailField);
-        add(passwordLabel, BorderLayout.WEST);
-        add(passwordField);
-        add(enterButton);
+        panel = new JPanel();
+        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+
+        panel.add(emailLabel);
+        panel.add(emailField);
+        panel.add(Box.createVerticalStrut(4));
+        panel.add(passwordLabel);
+        panel.add(passwordField);
+        panel.add(enterButton);
+
+        this.add(panel);
     }
 
     @Override
