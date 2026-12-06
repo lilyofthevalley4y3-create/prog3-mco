@@ -100,7 +100,7 @@ public abstract class Order implements Billable {
     protected double getItemsTotal(){
         double total = 0.0;
         for(MenuItem item : menuItems){
-            total += item.getBasePrice();
+            total += item.getDiscountedTotal();
         }
         return total;
     }
@@ -109,7 +109,7 @@ public abstract class Order implements Billable {
     public String getBreakdown() {
         String itemsList = "";
         for (MenuItem item : menuItems) {
-            itemsList += "\n  - " + item.getName() + " (" + item.getBasePrice() + ")";
+            itemsList += "\n  - " + item.getName() + " (" + item.getDiscountedTotal() + ")";
         }
         return itemsList;
     }
