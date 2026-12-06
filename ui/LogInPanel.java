@@ -3,8 +3,8 @@ package ui;
 import javax.swing.*;
 
 import controller.EateryController;
-import java.awt.BorderLayout;
 
+import java.awt.*;
 import java.awt.event.*;
 
 public class LogInPanel extends JPanel implements ActionListener {
@@ -30,6 +30,12 @@ public class LogInPanel extends JPanel implements ActionListener {
 
         enterButton.addActionListener(this);
 
+        emailLabel.setAlignmentX(0.5F);
+        emailField.setAlignmentX(0.5F);
+        passwordLabel.setAlignmentX(0.5F);
+        passwordField.setAlignmentX(0.5F);
+        enterButton.setAlignmentX(0.5F);
+
         panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
 
@@ -38,8 +44,10 @@ public class LogInPanel extends JPanel implements ActionListener {
         panel.add(Box.createVerticalStrut(4));
         panel.add(passwordLabel);
         panel.add(passwordField);
+        panel.add(Box.createVerticalStrut(8));
         panel.add(enterButton);
 
+        setLayout(new GridBagLayout());
         this.add(panel);
     }
 

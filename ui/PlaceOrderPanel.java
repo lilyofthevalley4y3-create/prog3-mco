@@ -48,7 +48,6 @@ public class PlaceOrderPanel extends JPanel implements ActionListener {
         setLayout(new BorderLayout(5, 5));
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        // ---------- Header ----------
         JPanel header = new JPanel(new BorderLayout());
         JLabel mainLabel = new JLabel("PLACE ORDER");
         mainLabel.setFont(new Font("SansSerif", Font.BOLD, 16));

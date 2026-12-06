@@ -42,7 +42,7 @@ public class Repository{
         testAccount.setEateryId("E01");
         addAccount(testAccount);
 
-        Account mcdoAccount = new Account("ACC-02", "Ronald", "Santos", "mcdo@gmail.com", "hello123", Role.OWNER);
+        Account mcdoAccount = new Account("ACC-02", "Aisha", "Tesorero", "aisha@gmail.com", "hello123", Role.OWNER);
         mcdoAccount.setEateryId("E02");
         addAccount(mcdoAccount);
 
