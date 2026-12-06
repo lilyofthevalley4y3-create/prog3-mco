@@ -32,14 +32,6 @@ public class OrderController {
         return customer;
     }
 
-    public boolean placeOrder(Order order) {
-        if(order != null && repository.findOrderById(order.getOrderId()) == null) {
-            repository.addOrder(order);
-            return true;
-        }
-        return false;
-    }
-
     public Order placeOrder(Customer customer, Eatery eatery, String orderType, ArrayList<MenuItem> items) {
         Order order = null;
         if(customer != null && eatery != null && items != null && !items.isEmpty()) {
@@ -75,10 +67,6 @@ public class OrderController {
 
     public ArrayList<Order> getOrderList(String eateryId) {
         return repository.getOrdersByEateryId(eateryId);
-    }
-
-    public ArrayList<Order> getOrderList() {
-        return repository.getAllOrders();
     }
 
     public ArrayList<Order> getOrdersByCustomer(String customerId) {
